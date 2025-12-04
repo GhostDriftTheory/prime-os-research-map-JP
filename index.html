@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>先行研究調査レポート 2020-2025 | 素数計算OSプロジェクト</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -22,19 +22,21 @@
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Noto Sans JP', sans-serif; background-color: #F8FAFC; color: #334155; }
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #F8FAFC; color: #334155; -webkit-font-smoothing: antialiased; }
         h1, h2, h3, .serif { font-family: 'Noto Serif JP', serif; }
         .mono { font-family: 'JetBrains Mono', monospace; }
         
         /* Chart & UI Tweaks */
-        .chart-wrapper { position: relative; width: 100%; height: 300px; }
+        .chart-wrapper { position: relative; width: 100%; height: 250px; }
+        @media (min-width: 768px) { .chart-wrapper { height: 300px; } }
+
         .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); border-color: #94A3B8; }
         .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 300ms; }
         
         /* Custom Tab Styling */
         .active-tab { border-bottom: 2px solid #2563EB; color: #1E40AF; font-weight: 700; background-color: rgba(37, 99, 235, 0.05); }
         .inactive-tab { color: #64748B; border-bottom: 2px solid transparent; }
-        .inactive-tab:hover { color: #1E293B; background-color: #F1F5F9; }
+        .inactive-tab:active, .inactive-tab:hover { color: #1E293B; background-color: #F1F5F9; }
 
         /* Animation for References */
         @keyframes highlight-pulse {
@@ -48,215 +50,219 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        /* Mobile specific adjustments */
+        .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+        
         /* Latex fix for Tailwind clash */
         mjx-container { font-size: 110% !important; }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col safe-pb text-sm md:text-base">
 
     <!-- Header -->
     <header class="bg-white/90 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center text-white font-bold serif shadow-sm">R</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 md:gap-3">
+                <div class="w-7 h-7 md:w-8 md:h-8 bg-blue-700 rounded-lg flex items-center justify-center text-white font-bold serif shadow-sm text-sm md:text-base">R</div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-gray-900 leading-tight">Literature Review</span>
-                    <span class="text-[10px] text-gray-500 font-medium tracking-wider uppercase">2020–2025 Survey</span>
+                    <span class="font-bold text-gray-900 leading-tight text-sm md:text-base">Literature Review</span>
+                    <span class="text-[9px] md:text-[10px] text-gray-500 font-medium tracking-wider uppercase">2020–2025 Survey</span>
                 </div>
             </div>
+            <!-- Mobile: Only ID, Desktop: Nav -->
             <nav class="hidden md:flex gap-6 text-sm font-medium text-gray-600">
                 <a href="#overview" class="hover:text-blue-700 transition">Overview</a>
-                <a href="#analysis" class="hover:text-blue-700 transition">Detailed Analysis</a>
+                <a href="#analysis" class="hover:text-blue-700 transition">Analysis</a>
                 <a href="#references" class="hover:text-blue-700 transition">References</a>
             </nav>
-            <div class="text-xs font-mono text-gray-400 border border-gray-200 px-2 py-1 rounded bg-gray-50">
-                ID: SR-2025-B
+            <div class="text-[10px] md:text-xs font-mono text-gray-400 border border-gray-200 px-1.5 py-0.5 md:px-2 md:py-1 rounded bg-gray-50">
+                SR-2025-B
             </div>
         </div>
     </header>
 
     <main class="flex-grow">
         <!-- Hero Section -->
-        <section id="overview" class="pt-16 pb-12 bg-white">
+        <section id="overview" class="pt-10 pb-8 md:pt-16 md:pb-12 bg-white">
             <div class="max-w-5xl mx-auto px-4 text-center">
-                <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-semibold tracking-wider text-blue-800 uppercase bg-blue-50 border border-blue-100 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 md:mb-6 text-[10px] md:text-xs font-semibold tracking-wider text-blue-800 uppercase bg-blue-50 border border-blue-100 rounded-full">
+                    <span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-blue-600 animate-pulse"></span>
                     State of the Art
                 </div>
-                <h1 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight serif">
-                    素数計算OSのための<br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-600">厳密数値計算とアルゴリズムの現在地</span>
+                <h1 class="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight serif">
+                    素数計算OSのための<br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-600 block sm:inline mt-1 sm:mt-0">厳密数値計算と<br class="sm:hidden">アルゴリズムの現在地</span>
                 </h1>
-                <p class="text-base md:text-lg text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    2010年代までの到達点を基準に、2020–2025年の重要論文を精査。<br>
+                <p class="text-sm md:text-lg text-gray-600 mb-8 md:mb-10 max-w-3xl mx-auto leading-relaxed px-2">
+                    2010年代までの到達点を基準に、2020–2025年の重要論文を精査。<br class="hidden md:inline">
                     理論上のブレイクスルーよりも、<strong class="text-gray-900">「検証付き計算の実用化」</strong>と<strong class="text-gray-900">「既存手法の極限最適化」</strong>が進行した5年間であったことを報告する。
                 </p>
                 
                 <!-- Metrics Grid -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-8">
-                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                        <div class="text-2xl font-bold text-slate-800 serif">$\pi(10^{29})$</div>
-                        <div class="text-xs text-slate-500 mt-1">素数計数 記録更新</div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-4xl mx-auto mb-4 md:mb-8 px-2">
+                    <div class="p-3 md:p-4 bg-slate-50 rounded-lg md:rounded-xl border border-slate-100 text-center md:text-left">
+                        <div class="text-lg md:text-2xl font-bold text-slate-800 serif">$\pi(10^{29})$</div>
+                        <div class="text-[10px] md:text-xs text-slate-500 mt-1">素数計数 記録更新</div>
                     </div>
-                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                        <div class="text-2xl font-bold text-slate-800 serif">$\tilde{O}(\sqrt{N})$</div>
-                        <div class="text-xs text-slate-500 mt-1">計算量の理論的下限</div>
+                    <div class="p-3 md:p-4 bg-slate-50 rounded-lg md:rounded-xl border border-slate-100 text-center md:text-left">
+                        <div class="text-lg md:text-2xl font-bold text-slate-800 serif">$\tilde{O}(\sqrt{N})$</div>
+                        <div class="text-[10px] md:text-xs text-slate-500 mt-1">計算量の理論的下限</div>
                     </div>
-                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                        <div class="text-2xl font-bold text-slate-800 serif">Coq/Why3</div>
-                        <div class="text-xs text-slate-500 mt-1">形式検証の統合</div>
+                    <div class="p-3 md:p-4 bg-slate-50 rounded-lg md:rounded-xl border border-slate-100 text-center md:text-left">
+                        <div class="text-lg md:text-2xl font-bold text-slate-800 serif">Coq/Why3</div>
+                        <div class="text-[10px] md:text-xs text-slate-500 mt-1">形式検証の統合</div>
                     </div>
-                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                        <div class="text-2xl font-bold text-slate-800 serif">Verified</div>
-                        <div class="text-xs text-slate-500 mt-1">NN制御・ODEソルバ</div>
+                    <div class="p-3 md:p-4 bg-slate-50 rounded-lg md:rounded-xl border border-slate-100 text-center md:text-left">
+                        <div class="text-lg md:text-2xl font-bold text-slate-800 serif">Verified</div>
+                        <div class="text-[10px] md:text-xs text-slate-500 mt-1">NN制御・ODEソルバ</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Analysis Matrix Section -->
-        <section id="analysis" class="py-12 bg-gray-50 border-t border-gray-200">
+        <section id="analysis" class="py-8 md:py-12 bg-gray-50 border-t border-gray-200">
             <div class="max-w-6xl mx-auto px-4">
-                <h2 class="text-xl md:text-2xl font-bold text-gray-900 serif mb-8 flex items-center gap-3">
-                    <span class="flex items-center justify-center w-8 h-8 rounded bg-gray-900 text-white text-sm font-sans">B</span>
+                <h2 class="text-lg md:text-2xl font-bold text-gray-900 serif mb-6 md:mb-8 flex items-center gap-2 md:gap-3">
+                    <span class="flex items-center justify-center w-6 h-6 md:w-8 md:h-8 rounded bg-gray-900 text-white text-xs md:text-sm font-sans">B</span>
                     分野別 到達点と課題
                 </h2>
 
                 <!-- Tabs -->
-                <div class="relative mb-8">
-                    <div class="flex overflow-x-auto pb-1 gap-2 border-b border-gray-200 no-scrollbar whitespace-nowrap" id="tab-container">
-                        <button onclick="switchTab('interval')" id="tab-interval" class="px-5 py-3 text-sm font-medium rounded-t-lg transition active-tab">
-                            (i) 区間演算・厳密計算
+                <div class="relative mb-6 md:mb-8 -mx-4 px-4 md:mx-0 md:px-0">
+                    <div class="flex overflow-x-auto pb-1 gap-2 border-b border-gray-200 no-scrollbar" id="tab-container">
+                        <button onclick="switchTab('interval')" id="tab-interval" class="flex-shrink-0 px-4 py-2 md:px-5 md:py-3 text-xs md:text-sm font-medium rounded-t-lg transition active-tab whitespace-nowrap">
+                            (i) 区間演算
                         </button>
-                        <button onclick="switchTab('ode')" id="tab-ode" class="px-5 py-3 text-sm font-medium rounded-t-lg transition inactive-tab">
+                        <button onclick="switchTab('ode')" id="tab-ode" class="flex-shrink-0 px-4 py-2 md:px-5 md:py-3 text-xs md:text-sm font-medium rounded-t-lg transition inactive-tab whitespace-nowrap">
                             (ii) ODE/PDEソルバ
                         </button>
-                        <button onclick="switchTab('formal')" id="tab-formal" class="px-5 py-3 text-sm font-medium rounded-t-lg transition inactive-tab">
-                            (iii) 形式検証＋数値計算
+                        <button onclick="switchTab('formal')" id="tab-formal" class="flex-shrink-0 px-4 py-2 md:px-5 md:py-3 text-xs md:text-sm font-medium rounded-t-lg transition inactive-tab whitespace-nowrap">
+                            (iii) 形式検証
                         </button>
-                        <button onclick="switchTab('prime')" id="tab-prime" class="px-5 py-3 text-sm font-medium rounded-t-lg transition inactive-tab">
+                        <button onclick="switchTab('prime')" id="tab-prime" class="flex-shrink-0 px-4 py-2 md:px-5 md:py-3 text-xs md:text-sm font-medium rounded-t-lg transition inactive-tab whitespace-nowrap">
                             (iv) 素数アルゴリズム
                         </button>
                     </div>
                 </div>
 
                 <!-- Content Area -->
-                <div class="grid lg:grid-cols-3 gap-8 min-h-[400px] mb-12">
+                <div class="grid lg:grid-cols-3 gap-6 md:gap-8 min-h-[400px] mb-8 md:mb-12">
                     
                     <!-- Left: Main Content -->
-                    <div class="lg:col-span-2 space-y-6">
-                        <div id="main-content" class="bg-white rounded-xl p-6 md:p-8 shadow-sm border border-gray-200 transition-opacity duration-300">
+                    <div class="lg:col-span-2 space-y-4 md:space-y-6">
+                        <div id="main-content" class="bg-white rounded-xl p-5 md:p-8 shadow-sm border border-gray-200 transition-opacity duration-300 min-h-[300px]">
                             <!-- JS injected content -->
                         </div>
                     </div>
 
                     <!-- Right: Summary & Chart -->
-                    <div class="space-y-6">
+                    <div class="space-y-4 md:space-y-6">
                         <!-- Summary Card -->
-                        <div class="bg-blue-50 rounded-xl p-6 border border-blue-100">
-                            <h3 class="text-sm font-bold text-blue-900 uppercase tracking-wide mb-3 flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div class="bg-blue-50 rounded-xl p-5 md:p-6 border border-blue-100">
+                            <h3 class="text-xs md:text-sm font-bold text-blue-900 uppercase tracking-wide mb-2 md:mb-3 flex items-center gap-2">
+                                <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                 2025年時点の総括
                             </h3>
-                            <div id="summary-content" class="text-sm text-blue-800 leading-relaxed font-medium">
+                            <div id="summary-content" class="text-xs md:text-sm text-blue-800 leading-relaxed font-medium">
                                 <!-- JS injected summary -->
                             </div>
                         </div>
 
                         <!-- Mini Chart -->
-                        <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-                            <h4 class="text-xs font-bold text-gray-500 uppercase mb-4 text-center">Trend: <span id="chart-title">Precision vs Complexity</span></h4>
+                        <div class="bg-white rounded-xl p-4 md:p-5 border border-gray-200 shadow-sm">
+                            <h4 class="text-[10px] md:text-xs font-bold text-gray-500 uppercase mb-3 md:mb-4 text-center">Trend: <span id="chart-title">Precision vs Complexity</span></h4>
                             <div class="chart-wrapper">
                                 <canvas id="trendChart"></canvas>
                             </div>
-                            <p class="text-[10px] text-gray-400 text-center mt-2">※概念的な進展度合いを示すイメージ</p>
+                            <p class="text-[9px] md:text-[10px] text-gray-400 text-center mt-2">※概念的な進展度合いを示すイメージ</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- NEW SECTION: Research Position / Breakthrough -->
-                <div class="relative bg-white rounded-xl p-8 border border-gray-200 shadow-lg overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-blue-700 to-indigo-600"></div>
-                    <div class="relative z-10">
-                        <h3 class="text-xl font-bold text-gray-900 serif mb-6 flex items-center gap-3">
-                            <span class="flex items-center justify-center w-8 h-8 rounded bg-blue-50 text-blue-700 text-lg">∎</span>
+                <div class="relative bg-white rounded-xl p-5 md:p-8 border border-gray-200 shadow-lg overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 md:w-1.5 h-full bg-gradient-to-b from-blue-700 to-indigo-600"></div>
+                    <div class="relative z-10 pl-2 md:pl-0">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-900 serif mb-4 md:mb-6 flex flex-wrap items-center gap-2 md:gap-3">
+                            <span class="flex items-center justify-center w-6 h-6 md:w-8 md:h-8 rounded bg-blue-50 text-blue-700 text-base md:text-lg">∎</span>
                             本研究の位置づけ
-                            <span class="text-xs font-sans font-medium text-gray-500 uppercase tracking-wider border border-gray-200 px-2 py-0.5 rounded ml-2">Research Gap & Breakthrough</span>
+                            <span class="text-[10px] md:text-xs font-sans font-medium text-gray-500 uppercase tracking-wider border border-gray-200 px-1.5 py-0.5 rounded ml-1 md:ml-2">Breakthrough</span>
                         </h3>
                         
-                        <p class="text-gray-600 leading-relaxed mb-8">
+                        <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-6 md:mb-8">
                             以上の先行研究群は、以下の通り各分野において強力な到達点を与えてきた。
                         </p>
                         
                         <!-- 4 Pillars Summary -->
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                                <span class="block text-xs font-bold text-blue-700 mb-1">(i) Verified Numerics</span>
-                                <span class="text-sm text-slate-700 font-medium">個別問題ごとの<br>高精度検証</span>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
+                            <div class="bg-slate-50 p-3 md:p-4 rounded-lg border border-slate-100">
+                                <span class="block text-[10px] md:text-xs font-bold text-blue-700 mb-1">(i) Verified Numerics</span>
+                                <span class="text-xs md:text-sm text-slate-700 font-medium">個別問題ごとの<br>高精度検証</span>
                             </div>
-                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                                <span class="block text-xs font-bold text-blue-700 mb-1">(ii) ODE/PDE</span>
-                                <span class="text-sm text-slate-700 font-medium">局所的な<br>安定性保証</span>
+                            <div class="bg-slate-50 p-3 md:p-4 rounded-lg border border-slate-100">
+                                <span class="block text-[10px] md:text-xs font-bold text-blue-700 mb-1">(ii) ODE/PDE</span>
+                                <span class="text-xs md:text-sm text-slate-700 font-medium">局所的な<br>安定性保証</span>
                             </div>
-                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                                <span class="block text-xs font-bold text-blue-700 mb-1">(iii) Formal Verification</span>
-                                <span class="text-sm text-slate-700 font-medium">浮動小数点・制御器の<br>形式検証</span>
+                            <div class="bg-slate-50 p-3 md:p-4 rounded-lg border border-slate-100">
+                                <span class="block text-[10px] md:text-xs font-bold text-blue-700 mb-1">(iii) Formal Verification</span>
+                                <span class="text-xs md:text-sm text-slate-700 font-medium">浮動小数点・制御器の<br>形式検証</span>
                             </div>
-                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                                <span class="block text-xs font-bold text-blue-700 mb-1">(iv) Prime Algorithms</span>
-                                <span class="text-sm text-slate-700 font-medium">$\pi(x)$ を高速評価する<br>素数カウンタ</span>
+                            <div class="bg-slate-50 p-3 md:p-4 rounded-lg border border-slate-100">
+                                <span class="block text-[10px] md:text-xs font-bold text-blue-700 mb-1">(iv) Prime Algorithms</span>
+                                <span class="text-xs md:text-sm text-slate-700 font-medium">$\pi(x)$ を高速評価する<br>素数カウンタ</span>
                             </div>
                         </div>
 
                         <!-- The Breakthrough Statement -->
                         <div class="pl-0 md:pl-6 md:border-l-2 md:border-blue-100">
-                            <p class="text-gray-800 leading-relaxed font-medium serif text-lg mb-2">
-                                しかし、解析的な素数公式を<strong class="text-blue-800 bg-blue-50/50 px-1">有限個の演算＋$\Sigma_1$型台帳で一括して閉じる「素数計算OS」</strong>は、いまだ構成されていない。
+                            <p class="text-gray-800 leading-relaxed font-medium serif text-base md:text-lg mb-3">
+                                しかし、解析的な素数公式を<strong class="text-blue-800 bg-blue-50/50 px-1 inline-block">有限個の演算＋$\Sigma_1$型台帳で一括して閉じる「素数計算OS」</strong>は、いまだ構成されていない。
                             </p>
-                            <p class="text-gray-600 leading-relaxed">
-                                本研究は、この空白を埋める <span class="mono text-sm bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded border border-gray-200">OS構造</span> と <span class="mono text-sm bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded border border-gray-200">finite-closure</span> の枠組みを与え、素数計算を verified numerics および形式検証の文脈に直接接続する点に突破口がある。
+                            <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                                本研究は、この空白を埋める <span class="mono text-xs md:text-sm bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded border border-gray-200">OS構造</span> と <span class="mono text-xs md:text-sm bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded border border-gray-200">finite-closure</span> の枠組みを与え、素数計算を verified numerics および形式検証の文脈に直接接続する点に突破口がある。
                             </p>
                         </div>
                     </div>
                     
                     <!-- Decorative BG element -->
-                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 md:w-32 md:h-32 bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
                 </div>
 
             </div>
         </section>
 
         <!-- References Section -->
-        <section id="references" class="py-16 bg-white">
+        <section id="references" class="py-10 md:py-16 bg-white">
             <div class="max-w-6xl mx-auto px-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
-                    <h2 class="text-xl md:text-2xl font-bold text-gray-900 serif flex items-center gap-3">
-                        <span class="flex items-center justify-center w-8 h-8 rounded bg-gray-200 text-gray-700 text-sm font-sans">Ref</span>
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 md:mb-8 gap-4">
+                    <h2 class="text-lg md:text-2xl font-bold text-gray-900 serif flex items-center gap-2 md:gap-3">
+                        <span class="flex items-center justify-center w-6 h-6 md:w-8 md:h-8 rounded bg-gray-200 text-gray-700 text-xs md:text-sm font-sans">Ref</span>
                         参考文献リスト
                     </h2>
                     
                     <!-- Filters -->
-                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
-                        <button onclick="filterRefs('all')" class="px-3 py-1 text-xs font-semibold rounded-full bg-gray-900 text-white hover:bg-gray-700 transition flex-shrink-0">All</button>
-                        <button onclick="filterRefs('interval')" class="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition flex-shrink-0">区間演算</button>
-                        <button onclick="filterRefs('ode')" class="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition flex-shrink-0">ODE/PDE</button>
-                        <button onclick="filterRefs('formal')" class="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition flex-shrink-0">形式検証</button>
-                        <button onclick="filterRefs('prime')" class="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition flex-shrink-0">素数</button>
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0">
+                        <button onclick="filterRefs('all')" class="flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-gray-900 text-white hover:bg-gray-700 transition">All</button>
+                        <button onclick="filterRefs('interval')" class="flex-shrink-0 px-3 py-1.5 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition">区間演算</button>
+                        <button onclick="filterRefs('ode')" class="flex-shrink-0 px-3 py-1.5 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition">ODE/PDE</button>
+                        <button onclick="filterRefs('formal')" class="flex-shrink-0 px-3 py-1.5 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition">形式検証</button>
+                        <button onclick="filterRefs('prime')" class="flex-shrink-0 px-3 py-1.5 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition">素数</button>
                     </div>
                 </div>
 
-                <div id="ref-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div id="ref-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 text-xs md:text-sm">
                     <!-- References populated by JS -->
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <footer class="bg-slate-900 text-slate-400 py-8 md:py-10 border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-4 text-center">
-            <p class="serif text-lg text-slate-200 mb-2">Prime Calculation OS Project</p>
-            <p class="text-xs mb-4">Survey on Numerical Analysis & Analytic Number Theory</p>
-            <p class="text-[10px] text-slate-600">&copy; 2025 Generated by Manny.</p>
+            <p class="serif text-base md:text-lg text-slate-200 mb-2">Prime Calculation OS Project</p>
+            <p class="text-[10px] md:text-xs mb-4">Survey on Numerical Analysis & Analytic Number Theory</p>
+            <p class="text-[9px] md:text-[10px] text-slate-600">&copy; 2025 Generated by Manny.</p>
         </div>
     </footer>
 
@@ -267,16 +273,16 @@
             interval: {
                 title: "区間演算・厳密数値計算 (INTLAB周辺)",
                 body: `
-                    <div class="mb-8">
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">基礎理論の体系化と機械検証</h3>
-                        <p class="mb-4 text-gray-600 leading-relaxed">
+                    <div class="mb-6 md:mb-8">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">基礎理論の体系化と機械検証</h3>
+                        <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             <strong class="text-gray-900">Ozaki–Ogita (2020)</strong> [1] により、Verified Numericsの基礎理論がサーベイとして確立された。
                             特筆すべきは <strong class="text-gray-900">Ishii–Yabu (2020)</strong> [2] による成果で、区間演算ライブラリの四則演算実装に対し、SMTソルバと定理証明支援系を用いた完全な機械検証が行われた。これにより、演算の「外向き丸め」の正当性が数学的に保証された。
                         </p>
                     </div>
-                    <div class="mb-8">
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">特定応用向け高速ソルバ</h3>
-                        <p class="mb-4 text-gray-600 leading-relaxed">
+                    <div class="mb-6 md:mb-8">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">特定応用向け高速ソルバ</h3>
+                        <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             <strong class="text-gray-900">Breiding et al. (2020-2023)</strong> [3] は、数値代数幾何ソフト <em>HomotopyContinuation.jl</em> に区間演算ベースの検証機能（certify関数）を実装し、多項式系解の証明を数秒レベルで実現した。
                             また、<strong class="text-gray-900">Guillemot–Lairez (2024)</strong> [6] はRustによる実装で、代数経路追跡において既存手法から桁違いの性能改善を示した。
                         </p>
@@ -292,16 +298,16 @@
             ode: {
                 title: "検証付き ODE/PDE ソルバ",
                 body: `
-                    <div class="mb-8">
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">既存手法の拡張と位置づけの強化</h3>
-                        <p class="mb-4 text-gray-600 leading-relaxed">
+                    <div class="mb-6 md:mb-8">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">既存手法の拡張と位置づけの強化</h3>
+                        <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             <strong class="text-gray-900">Lessard & Mireles James (2020)</strong> [12] は、遅延微分方程式(DDE)の固有値解析において、関数解析的手法と数値計算を融合し、無限次元系の安定性を厳密評価した。
                             <strong class="text-gray-900">Kolarik (2024)</strong> [13] は、SAT/SMTソルバにODEシミュレーションを組み込む手法を提案し、鉄道制御など大規模システムの検証を可能にした。
                         </p>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">大規模コードの形式化への挑戦</h3>
-                        <p class="mb-4 text-gray-600 leading-relaxed">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">大規模コードの形式化への挑戦</h3>
+                        <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             Inriaの <strong class="text-gray-900">ToCCATA (2023)</strong> [17] は、Coqを用いて有限要素法(FEM)の基底関数を形式化する壮大なプロジェクトを進めている。
                             また数理生物分野 [14] では、機械学習モデルに対する「信頼できるベースライン」として、検証済みODEモデルの価値が再評価されている。
                         </p>
@@ -314,15 +320,15 @@
             formal: {
                 title: "形式検証 ＋ 数値計算",
                 body: `
-                    <div class="mb-8">
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">数値計算コードの「完全証明」</h3>
-                        <p class="mb-4 text-gray-600 leading-relaxed">
+                    <div class="mb-6 md:mb-8">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">数値計算コードの「完全証明」</h3>
+                        <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             2020年代の転機となるのが、<strong class="text-gray-900">Appel–Kellison (2024)</strong> [22] による <em>VCFloat2</em> である。C言語で書かれた数値計算コード（ヤコビ法など）に対し、丸め誤差評価から解の収束性までをCoq上で「端から端まで」証明することに成功した。
                         </p>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">AI・制御系への統合</h3>
-                        <p class="mb-4 text-gray-600 leading-relaxed">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">AI・制御系への統合</h3>
+                        <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             <strong class="text-gray-900">Rossi et al. (2024)</strong> [18] は、ニューラルネットワークを含む制御系に対し、区間演算（高速検証）と定理証明（形式的保証）をハイブリッドで適用する手法を確立した。
                             「数値計算プログラムそのものを証明する」という長年の夢が、実用コードレベルで実現し始めている。
                         </p>
@@ -335,15 +341,15 @@
             prime: {
                 title: "素数計算アルゴリズム",
                 body: `
-                    <div class="mb-8">
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">計算量の理論的ブレイクスルー</h3>
-                        <p class="mb-4 text-gray-600 leading-relaxed">
+                    <div class="mb-6 md:mb-8">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">計算量の理論的ブレイクスルー</h3>
+                        <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             <strong class="text-gray-900">Hirsch–Kessler–Mendlovic (2022/2025)</strong> [28] は、$\pi(N)$ 計算において、初等的な手法のみで計算量 $\tilde{O}(\sqrt{N})$ を達成した。これは従来の解析的手法（複素積分利用）に匹敵する効率を初等的に実現した点で、理論上の大きな飛躍である。
                         </p>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">実装技術の極致</h3>
-                        <p class="mb-4 text-gray-600 leading-relaxed">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">実装技術の極致</h3>
+                        <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             オープンソース実装 <em>primecount</em> (Walisch) は、2020年に $\pi(10^{28})$、2022年に <strong class="text-blue-700">$\pi(10^{29})$</strong> の計算記録を樹立した [26]。
                             アルゴリズム自体はDeleglise-Rivat法の延長だが、並列化とメモリ管理の極限チューニングにより、人類が到達可能な $N$ の境界を押し広げている。
                         </p>
@@ -387,9 +393,9 @@
             tabs.forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 if (t === key) {
-                    btn.className = "px-5 py-3 text-sm font-medium rounded-t-lg transition active-tab";
+                    btn.className = "flex-shrink-0 px-4 py-2 md:px-5 md:py-3 text-xs md:text-sm font-medium rounded-t-lg transition active-tab whitespace-nowrap";
                 } else {
-                    btn.className = "px-5 py-3 text-sm font-medium rounded-t-lg transition inactive-tab";
+                    btn.className = "flex-shrink-0 px-4 py-2 md:px-5 md:py-3 text-xs md:text-sm font-medium rounded-t-lg transition inactive-tab whitespace-nowrap";
                 }
             });
 
@@ -475,13 +481,13 @@
                 const cleanId = ref.id.replace(/[\[\]]/g, '');
                 const div = document.createElement('div');
                 div.id = `ref-${cleanId}`;
-                div.className = "bg-white p-3 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors group";
+                div.className = "bg-white p-3 md:p-4 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors group";
                 div.innerHTML = `
                     <div class="flex items-baseline gap-2">
-                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">${ref.id}</span>
-                        <div class="flex-grow">
+                        <span class="text-[10px] md:text-xs font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded flex-shrink-0">${ref.id}</span>
+                        <div class="flex-grow text-xs md:text-sm">
                             ${ref.text}
-                            <a href="${ref.link}" target="_blank" class="ml-1 text-blue-400 hover:text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <a href="${ref.link}" target="_blank" class="ml-1 text-blue-400 hover:text-blue-600 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
                                 <svg class="w-3 h-3 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                             </a>
                         </div>
