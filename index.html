@@ -284,10 +284,10 @@
                         <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">特定応用向け高速ソルバ</h3>
                         <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
                             <strong class="text-gray-900">Breiding et al. (2020-2023)</strong> [3] は、数値代数幾何ソフト <em>HomotopyContinuation.jl</em> に区間演算ベースの検証機能（certify関数）を実装し、多項式系解の証明を数秒レベルで実現した。
-                            また、<strong class="text-gray-900">Guillemot–Lairez (2024)</strong> [6] はRustによる実装で、代数経路追跡において既存手法から桁違いの性能改善を示した。
+                            また、<strong class="text-gray-900">Guillemot–Lairez (2024)</strong> [4] はRustによる実装で、代数経路追跡において既存手法から桁違いの性能改善を示した。
                         </p>
                         <p class="text-gray-600 leading-relaxed">
-                            さらに <strong class="text-gray-900">Gray et al. (2023)</strong> [7] は、変数間の依存性をコピュラ（Copula）概念で追跡する手法を提案し、区間演算の宿命的弱点であるWrapping効果（区間の過大評価）の抑制に成功している。
+                            さらに <strong class="text-gray-900">Gray et al. (2023)</strong> [5] は、変数間の依存性をコピュラ（Copula）概念で追跡する手法を提案し、区間演算の宿命的弱点であるWrapping効果（区間の過大評価）の抑制に成功している。
                         </p>
                     </div>
                 `,
@@ -301,15 +301,15 @@
                     <div class="mb-6 md:mb-8">
                         <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">既存手法の拡張と位置づけの強化</h3>
                         <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
-                            <strong class="text-gray-900">Lessard & Mireles James (2020)</strong> [12] は、遅延微分方程式(DDE)の固有値解析において、関数解析的手法と数値計算を融合し、無限次元系の安定性を厳密評価した。
-                            <strong class="text-gray-900">Kolarik (2024)</strong> [13] は、SAT/SMTソルバにODEシミュレーションを組み込む手法を提案し、鉄道制御など大規模システムの検証を可能にした。
+                            <strong class="text-gray-900">Lessard & Mireles James (2020)</strong> [7] は、遅延微分方程式(DDE)の固有値解析において、関数解析的手法と数値計算を融合し、無限次元系の安定性を厳密評価した。
+                            <strong class="text-gray-900">Kolarik (2024)</strong> [8] は、SAT/SMTソルバにODEシミュレーションを組み込む手法を提案し、鉄道制御など大規模システムの検証を可能にした。
                         </p>
                     </div>
                     <div>
                         <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">大規模コードの形式化への挑戦</h3>
                         <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
-                            Inriaの <strong class="text-gray-900">ToCCATA (2023)</strong> [17] は、Coqを用いて有限要素法(FEM)の基底関数を形式化する壮大なプロジェクトを進めている。
-                            また数理生物分野 [14] では、機械学習モデルに対する「信頼できるベースライン」として、検証済みODEモデルの価値が再評価されている。
+                            Inriaの <strong class="text-gray-900">ToCCATA (2023)</strong> [10] は、Coqを用いて有限要素法(FEM)の基底関数を形式化する壮大なプロジェクトを進めている。
+                            また数理生物分野 [9] では、機械学習モデルに対する「信頼できるベースライン」として、検証済みODEモデルの価値が再評価されている。
                         </p>
                     </div>
                 `,
@@ -323,13 +323,13 @@
                     <div class="mb-6 md:mb-8">
                         <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">数値計算コードの「完全証明」</h3>
                         <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
-                            2020年代の転機となるのが、<strong class="text-gray-900">Appel–Kellison (2024)</strong> [22] による <em>VCFloat2</em> である。C言語で書かれた数値計算コード（ヤコビ法など）に対し、丸め誤差評価から解の収束性までをCoq上で「端から端まで」証明することに成功した。
+                            2020年代の転機となるのが、<strong class="text-gray-900">Appel–Kellison (2024)</strong> [12] による <em>VCFloat2</em> である。C言語で書かれた数値計算コード（ヤコビ法など）に対し、丸め誤差評価から解の収束性までをCoq上で「端から端まで」証明することに成功した。
                         </p>
                     </div>
                     <div>
                         <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">AI・制御系への統合</h3>
                         <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
-                            <strong class="text-gray-900">Rossi et al. (2024)</strong> [18] は、ニューラルネットワークを含む制御系に対し、区間演算（高速検証）と定理証明（形式的保証）をハイブリッドで適用する手法を確立した。
+                            <strong class="text-gray-900">Rossi et al. (2024)</strong> [11] は、ニューラルネットワークを含む制御系に対し、区間演算（高速検証）と定理証明（形式的保証）をハイブリッドで適用する手法を確立した。
                             「数値計算プログラムそのものを証明する」という長年の夢が、実用コードレベルで実現し始めている。
                         </p>
                     </div>
@@ -344,13 +344,13 @@
                     <div class="mb-6 md:mb-8">
                         <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">計算量の理論的ブレイクスルー</h3>
                         <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
-                            <strong class="text-gray-900">Hirsch–Kessler–Mendlovic (2022/2025)</strong> [28] は、$\pi(N)$ 計算において、初等的な手法のみで計算量 $\tilde{O}(\sqrt{N})$ を達成した。これは従来の解析的手法（複素積分利用）に匹敵する効率を初等的に実現した点で、理論上の大きな飛躍である。
+                            <strong class="text-gray-900">Hirsch–Kessler–Mendlovic (2022/2025)</strong> [14] は、$\pi(N)$ 計算において、初等的な手法のみで計算量 $\tilde{O}(\sqrt{N})$ を達成した。これは従来の解析的手法（複素積分利用）に匹敵する効率を初等的に実現した点で、理論上の大きな飛躍である。
                         </p>
                     </div>
                     <div>
                         <h3 class="text-base md:text-lg font-bold text-gray-900 mb-2">実装技術の極致</h3>
                         <p class="mb-3 md:mb-4 text-gray-600 leading-relaxed">
-                            オープンソース実装 <em>primecount</em> (Walisch) は、2020年に $\pi(10^{28})$、2022年に <strong class="text-blue-700">$\pi(10^{29})$</strong> の計算記録を樹立した [26]。
+                            オープンソース実装 <em>primecount</em> (Walisch) は、2020年に $\pi(10^{28})$、2022年に <strong class="text-blue-700">$\pi(10^{29})$</strong> の計算記録を樹立した [13]。
                             アルゴリズム自体はDeleglise-Rivat法の延長だが、並列化とメモリ管理の極限チューニングにより、人類が到達可能な $N$ の境界を押し広げている。
                         </p>
                     </div>
@@ -365,16 +365,17 @@
             { id: "[1]", text: "Ozaki, K., & Ogita, T. (2020). The Essentials of Verified Numerical Computations... <i>NOLTA</i>.", tag: "interval", link: "https://www.jstage.jst.go.jp/article/nolta/11/3/11_279/_pdf" },
             { id: "[2]", text: "Ishii, D., & Yabu, T. (2020). Computer-Assisted Verification of Four Interval Arithmetic Operators. <i>arXiv:2003.10623</i>.", tag: "interval", link: "https://arxiv.org/abs/2003.10623" },
             { id: "[3]", text: "Breiding, P. et al. (2020-2023). Certifying zeros of polynomial systems using interval arithmetic. <i>arXiv:2011.05000</i>.", tag: "interval", link: "https://arxiv.org/html/2011.05000v5" },
-            { id: "[6]", text: "Guillemot, P., & Lairez, P. (2024). Validated numerics for algebraic path tracking. <i>arXiv:2401.17973</i>.", tag: "interval", link: "https://arxiv.org/abs/2401.17973" },
-            { id: "[7]", text: "Gray, A. et al. (2023). Bivariate dependency tracking in interval arithmetic. <i>Strathprints</i>.", tag: "interval", link: "https://strathprints.strath.ac.uk/82887/" },
-            { id: "[9]", text: "Brisebarre, N. et al. (2025). Correctly-Rounded Evaluation of a Function... Survey.", tag: "interval", link: "https://www.researchgate.net/publication/395296355" },
-            { id: "[12]", text: "Lessard, J.P. et al. (2020). A functional analytic approach to validated numerics for DDEs. <i>JCD</i>.", tag: "ode", link: "https://www.aimsciences.org/article/doi/10.3934/jcd.2020005" },
-            { id: "[13]", text: "Kolarik (2024). Boolean Satisfiability Modulo Differential Equation Models (PhD Thesis).", tag: "ode", link: "https://ddd.fit.cvut.cz/ddd/PhD/PhDThesis_Kolarik.pdf" },
-            { id: "[17]", text: "ToCCATA (2023). Rapport annuel d'activité. (FEM Formalization)", tag: "ode", link: "https://radar.inria.fr/report/2023/toccata/index.html" },
-            { id: "[18]", text: "Rossi et al. (2024). Neural networks in closed-loop systems: Verification...", tag: "formal", link: "https://e-tarjome.com/storage/shop/files/2025-04-29/1745924949_14205-English.pdf" },
-            { id: "[22]", text: "Appel, A.W., & Kellison, A. (2024). VCFloat2: Floating-Point Error Analysis in Coq.", tag: "formal", link: "https://www.cs.princeton.edu/~appel/papers/vcfloat2.pdf" },
-            { id: "[26]", text: "Walisch, K. et al. Prime-counting function records. <i>Wikipedia/GitHub</i>.", tag: "prime", link: "https://en.wikipedia.org/wiki/Prime-counting_function" },
-            { id: "[28]", text: "Hirsch, Kessler, & Mendlovic (2022/2025). Computing $\\pi(N)$: An elementary approach in $\\tilde{O}(\\sqrt{N})$.", tag: "prime", link: "https://arxiv.org/abs/2212.09857" }
+            { id: "[4]", text: "Guillemot, P., & Lairez, P. (2024). Validated numerics for algebraic path tracking. <i>arXiv:2401.17973</i>.", tag: "interval", link: "https://arxiv.org/abs/2401.17973" },
+            { id: "[5]", text: "Gray, A. et al. (2023). Bivariate dependency tracking in interval arithmetic. <i>Strathprints</i>.", tag: "interval", link: "https://strathprints.strath.ac.uk/82887/" },
+            { id: "[6]", text: "Brisebarre, N. et al. (2025). Correctly-Rounded Evaluation of a Function... Survey.", tag: "interval", link: "https://www.researchgate.net/publication/395296355" },
+            { id: "[7]", text: "Lessard, J.P. et al. (2020). A functional analytic approach to validated numerics for DDEs. <i>JCD</i>.", tag: "ode", link: "https://www.aimsciences.org/article/doi/10.3934/jcd.2020005" },
+            { id: "[8]", text: "Kolarik (2024). Boolean Satisfiability Modulo Differential Equation Models (PhD Thesis).", tag: "ode", link: "https://ddd.fit.cvut.cz/ddd/PhD/PhDThesis_Kolarik.pdf" },
+            { id: "[9]", text: "Hybrid² Neural ODE Causal Modeling (2024). <i>arXiv:2402.17233v1</i>.", tag: "ode", link: "https://arxiv.org/html/2402.17233v1" },
+            { id: "[10]", text: "ToCCATA (2023). Rapport annuel d'activité. (FEM Formalization)", tag: "ode", link: "https://radar.inria.fr/report/2023/toccata/index.html" },
+            { id: "[11]", text: "Rossi et al. (2024). Neural networks in closed-loop systems: Verification...", tag: "formal", link: "https://e-tarjome.com/storage/shop/files/2025-04-29/1745924949_14205-English.pdf" },
+            { id: "[12]", text: "Appel, A.W., & Kellison, A. (2024). VCFloat2: Floating-Point Error Analysis in Coq.", tag: "formal", link: "https://www.cs.princeton.edu/~appel/papers/vcfloat2.pdf" },
+            { id: "[13]", text: "Walisch, K. et al. Prime-counting function records. <i>Wikipedia/GitHub</i>.", tag: "prime", link: "https://en.wikipedia.org/wiki/Prime-counting_function" },
+            { id: "[14]", text: "Hirsch, Kessler, & Mendlovic (2022/2025). Computing $\\pi(N)$: An elementary approach in $\\tilde{O}(\\sqrt{N})$.", tag: "prime", link: "https://arxiv.org/abs/2212.09857" }
         ];
 
         let chartInstance = null;
